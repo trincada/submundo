@@ -1,5 +1,5 @@
 // Submundo · 1º ano — busca e leitor do material
-const V = '202612192318';
+const V = '202612192324';
 const ENC = false;           // conteúdo criptografado com senha?
 const $ = (s, el = document) => el.querySelector(s);
 const app = $('#app');
@@ -536,7 +536,7 @@ async function viewReader(mid, startPage, hq) {
   let cur = 0, saveT = null;
   const tocLinks = [...rd.querySelectorAll('#tocl a')];
   function onScroll() {
-    const y = 130;
+    const y = $('.nav').offsetHeight + 70;
     let lo = 0, hi = els.length - 1, ans = 0;
     while (lo <= hi) { const mi = (lo + hi) >> 1; if (els[mi].getBoundingClientRect().top <= y) { ans = mi; lo = mi + 1; } else hi = mi - 1; }
     const n = +els[ans].dataset.n;
@@ -621,6 +621,11 @@ if ('serviceWorker' in navigator) {
     }
   }).catch(() => {});
 }
+
+/* altura real da barra do topo (no celular ela tem duas linhas) */
+const setNavH = () => document.documentElement.style.setProperty('--navh', $('.nav').offsetHeight + 'px');
+setNavH(); window.addEventListener('resize', setNavH);
+if ('ResizeObserver' in window) new ResizeObserver(setNavH).observe($('.nav'));
 
 /* ---------------- início ---------------- */
 async function start() {

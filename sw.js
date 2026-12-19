@@ -1,6 +1,6 @@
 /* Submundo · 1º ano — cache para abrir rápido e ler offline as páginas já vistas.
    Escopo: só esta pasta. Não toca no app TRINCADA (raiz do domínio). */
-const V = '202612192318';
+const V = '202612192324';
 const SHELL = 'sub-shell-' + V, PAGES = 'sub-pages-v1';
 const CORE = ['./', './index.html', './app.css?v=' + V, './app.js?v=' + V, './manifest.webmanifest', './icon.svg'];
 const SCOPE = self.registration.scope;
