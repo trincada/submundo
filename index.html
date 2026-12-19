@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Submundo · 1º ano</title>
+<meta name="theme-color" content="#ef5f0d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=202612192318">
+<script>try{var t=localStorage.getItem('sub_theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#/">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M8 7h7M8 11h5"/></svg></span>
+      <span><h1>Submundo</h1><p>Material do 1º ano · Medicina UEMS</p></span>
+    </a>
+    <form class="sbox" id="sform" autocomplete="off" role="search">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" enterkeyhint="search" placeholder="Pesquisar em todo o material…" aria-label="Pesquisar">
+      <button type="button" id="qclear" class="qclear" aria-label="Limpar" hidden>×</button>
+      <div id="sugg" class="sugg" hidden></div>
+    </form>
+    <div class="tools">
+      <button class="tbtn" id="btn-ai" title="Configurar IA" aria-label="Configurar IA"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button>
+      <button class="tbtn" id="btn-theme" title="Tema claro/escuro" aria-label="Tema"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="app"><div class="loading">Carregando…</div></main>
+<dialog id="dlg-ai" class="dlg">
+  <form method="dialog">
+    <h2>Resumo com IA</h2>
+    <p class="mute">A busca já funciona sem nada disso. Aqui você escolhe como a IA entra:</p>
+    <ol class="mute small">
+      <li><b>Levar pro Claude</b> (sem configurar nada): o site monta a pergunta com os trechos encontrados, copia e abre o claude.ai. Você cola lá, na sua conta.</li>
+      <li><b>Resposta aqui dentro</b>: cole uma chave da API da Anthropic. Ela fica salva só neste aparelho (nunca vai pro GitHub) e cada pergunta é cobrada na conta dessa chave.</li>
+    </ol>
+    <label>Chave da API (opcional)<input id="ai-key" type="password" placeholder="sk-ant-…" autocomplete="off"></label>
+    <label>Modelo
+      <select id="ai-model">
+        <option value="claude-opus-5-5">Claude Opus 5.5 (melhor resposta)</option>
+        <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (mais barato)</option>
+        <option value="claude-haiku-5-5">Claude Haiku 5.5 (o mais barato)</option>
+      </select>
+    </label>
+    <div class="row end">
+      <button value="clear" class="btn ghost" id="ai-clear">Apagar chave</button>
+      <button value="ok" class="btn">Salvar</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="app.js?v=202612192318"></script>
+</body>
+</html>
